@@ -1,12 +1,12 @@
 # How to work on this project
 
 I'm building SpendTalk to LEARN tool calling and AI agents. I know JavaScript, Node/Express and
-MongoDB well, and I'm still learning Python. The plan is the "Build plan" in README.md.
+MongoDB well, and I'm still learning Python. The plan is in ROADMAP.md; the project overview and folder structure are in README.md.
 After each step I read the files and the code myself, so small and readable matters more than fast.
 
 ## When I say "next step"
 
-1. Open README.md and find the FIRST step that is still `[ ]`.
+1. Open ROADMAP.md and find the FIRST step that is still `[ ]`.
 2. Tell me which step it is, then explain in simple words (a few short sentences):
    - what we're going to build
    - the new idea behind it and what happens behind the scenes
@@ -21,14 +21,14 @@ After each step I read the files and the code myself, so small and readable matt
    this step that I'll need in future projects (concepts, not file names).
 7. Append the same points to `LEARNINGS.md` under a heading `## Step N: <title>`
    (create the file if it doesn't exist).
-8. Change that step's `[ ]` to `[x]` in README.md and add a row to the Progress log.
+8. Change that step's `[ ]` to `[x]` in ROADMAP.md and add a row to its Progress log.
 9. End with 2 short questions to check that I understood. Don't give the answers unless I ask.
 
 ## Keep every step SMALL
 
 - One new idea per step.
 - At most 2 files changed, and about 40 lines of new code.
-- If a step needs more than that, STOP, split it into smaller sub-steps in README.md
+- If a step needs more than that, STOP, split it into smaller sub-steps in ROADMAP.md
   (e.g. 14a, 14b), tell me, and build only the first sub-step.
 - Short comments on the important lines only. No long comment blocks.
 - Simple code over clever code. No extra features I didn't ask for.
@@ -44,7 +44,9 @@ After each step I read the files and the code myself, so small and readable matt
 
 - One step at a time. Never start the next step on your own.
 - Never put real API keys in code or in committed files. Only in `.env`.
-- Don't add LangChain or LangGraph before step 30. The point is to write the agent loop by hand first.
+- Don't add LangChain or LangGraph before Phase 7 (step 59). The point is to write the agent loop by hand first.
 - Don't change finished steps unless I ask.
 - The AI agent must never run SQL written by the model. It can only call our fixed functions.
 - If something is unclear, ask me one question instead of guessing.
+- Never commit anything on your own, i will do it.
+- Put new files where the folder structure in README.md says. Don't invent new folders.
