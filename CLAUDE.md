@@ -44,7 +44,7 @@ After each step I read the files and the code myself, so small and readable matt
 
 - One step at a time. Never start the next step on your own.
 - Never put real API keys in code or in committed files. Only in `.env`.
-- Don't add LangChain or LangGraph before Phase 7 (step 59). The point is to write the agent loop by hand first.
+- Don't add LangChain or LangGraph before Phase 8 (step 67). The point is to write the agent loop by hand first.
 - Don't change finished steps unless I ask.
 - The AI agent must never run SQL written by the model. It can only call our fixed functions.
 - If something is unclear, ask me one question instead of guessing.
