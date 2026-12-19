@@ -6,6 +6,8 @@ After each step I read the files and the code myself, so small and readable matt
 
 ## When I say "next step"
 
+0. First, answer the 2 "Check your understanding" questions from the last finished step
+   (short answers), so I can compare them with mine.
 1. Open ROADMAP.md and find the FIRST step that is still `[ ]`.
 2. Tell me which step it is, then explain in simple words (a few short sentences):
    - what we're going to build
@@ -22,7 +24,8 @@ After each step I read the files and the code myself, so small and readable matt
 7. Append the same points to `LEARNINGS.md` under a heading `## Step N: <title>`
    (create the file if it doesn't exist).
 8. Change that step's `[ ]` to `[x]` in ROADMAP.md and add a row to its Progress log.
-9. End with 2 short questions to check that I understood. Don't give the answers unless I ask.
+9. End with 2 short questions to check that I understood. Don't give the answers now; they come
+   at the start of the next "next step" (see item 0), or earlier if I ask.
 
 ## Keep every step SMALL
 

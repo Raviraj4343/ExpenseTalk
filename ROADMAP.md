@@ -25,7 +25,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 
 ## Phase 1: Project setup
 
-- [ ] **Step 1: .gitignore**
+- [x] **Step 1: .gitignore**
   Build: `.gitignore` for `venv/`, `.env`, `__pycache__/`, `.pytest_cache/`, `node_modules/` and `frontend/dist/`.
   Learn: what never belongs in git (secrets, installed packages, build output) and why.
   Done when: `git status` does not show `venv/` or `.env`.
@@ -429,3 +429,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 |---|---|---|
 | 2026-12-19 | 0 | Created the folder skeleton (`__init__.py` and `.gitkeep` placeholders) |
 | 2026-12-19 | — | Switched the stack to PostgreSQL on Neon and React + Vite + Tailwind; removed `data/` |
+| 2026-12-19 | 1 | Added `.gitignore` for secrets, Python and frontend build files |
