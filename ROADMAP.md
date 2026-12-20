@@ -30,7 +30,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: what never belongs in git (secrets, installed packages, build output) and why.
   Done when: `git status` does not show `venv/` or `.env`.
 
-- [ ] **Step 2: Virtual environment**
+- [x] **Step 2: Virtual environment**
   Build: no code. Create `venv` and activate it.
   Learn: a venv is a per-project Python install, similar to a per-project `node_modules`.
   Done when: `where python` shows the path inside `venv\`.
@@ -430,3 +430,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-19 | 0 | Created the folder skeleton (`__init__.py` and `.gitkeep` placeholders) |
 | 2026-12-19 | — | Switched the stack to PostgreSQL on Neon and React + Vite + Tailwind; removed `data/` |
 | 2026-12-19 | 1 | Added `.gitignore` for secrets, Python and frontend build files |
+| 2026-12-20 | 2 | Created `venv` (Python 3.13) and checked that git ignores it |
