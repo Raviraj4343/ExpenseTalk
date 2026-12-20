@@ -35,7 +35,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: a venv is a per-project Python install, similar to a per-project `node_modules`.
   Done when: `where python` shows the path inside `venv\`.
 
-- [ ] **Step 3: Requirements files**
+- [x] **Step 3: Requirements files**
   Build: `requirements.txt` (python-dotenv) and `requirements-dev.txt` (`-r requirements.txt` + pytest).
   Learn: runtime vs dev dependencies, like `dependencies` vs `devDependencies` in package.json.
   Done when: `pip install -r requirements-dev.txt` works.
@@ -431,3 +431,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-19 | — | Switched the stack to PostgreSQL on Neon and React + Vite + Tailwind; removed `data/` |
 | 2026-12-19 | 1 | Added `.gitignore` for secrets, Python and frontend build files |
 | 2026-12-20 | 2 | Created `venv` (Python 3.13) and checked that git ignores it |
+| 2026-12-20 | 3 | Added `requirements.txt` (python-dotenv) and `requirements-dev.txt` (pytest), pinned and installed |

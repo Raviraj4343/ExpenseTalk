@@ -15,3 +15,11 @@
 - Activating only puts `venv\Scripts` first on `PATH`, so `python` and `pip` point to the venv.
 - Without activation, `pip install` puts packages in the global Python, where every project shares them.
 - The venv is never committed; it is rebuilt from `requirements.txt`, the same way `node_modules` is rebuilt from `package.json`.
+
+## Step 3: Requirements files
+
+- Runtime dependencies (needed to run the app) and dev dependencies (only for testing/building) live in separate files, like `dependencies` vs `devDependencies`.
+- `-r other.txt` inside a requirements file includes that file, so dev = runtime + test tools with no duplication.
+- Pin with `==` so every machine installs the same versions; Python has no automatic lock file like `package-lock.json`.
+- `pip install` also installs sub-dependencies (pytest brings pluggy, iniconfig, ...), but only top-level packages go in the file.
+- Production installs `requirements.txt` only; your machine installs `requirements-dev.txt`.
