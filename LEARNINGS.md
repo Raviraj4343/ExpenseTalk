@@ -16,6 +16,13 @@
 - Without activation, `pip install` puts packages in the global Python, where every project shares them.
 - The venv is never committed; it is rebuilt from `requirements.txt`, the same way `node_modules` is rebuilt from `package.json`.
 
+**Commands (cmd):**
+- `python -m venv venv`: create a venv in the folder `venv` (run once per project).
+- `venv\Scripts\activate`: turn the venv on in this terminal; the prompt shows `(venv)`.
+- `where python`: list every `python` on PATH in order; the first one wins.
+- `pip --version`: shows which pip runs and which `site-packages` it installs into.
+- `deactivate`: turn the venv off in this terminal.
+
 ## Step 3: Requirements files
 
 - Runtime dependencies (needed to run the app) and dev dependencies (only for testing/building) live in separate files, like `dependencies` vs `devDependencies`.
@@ -23,3 +30,35 @@
 - Pin with `==` so every machine installs the same versions; Python has no automatic lock file like `package-lock.json`.
 - `pip install` also installs sub-dependencies (pytest brings pluggy, iniconfig, ...), but only top-level packages go in the file.
 - Production installs `requirements.txt` only; your machine installs `requirements-dev.txt`.
+
+**Commands (cmd, venv active):**
+- `pip install -r requirements-dev.txt`: install every package in the file (and the files it includes).
+- `pip install -r requirements.txt`: install runtime packages only (what production does).
+- `pip list`: show every installed package and its version, sub-dependencies included.
+- `pip index versions <package>`: show the latest version available, useful for picking a pin.
+- `pytest --version`: check that pytest is installed and which version.
+
+## Step 4: Neon database
+
+- A hosted database runs on someone else's server; your app reaches it over the internet with a connection URL.
+- URL parts: `postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require`, the same idea as a `mongodb+srv://` URI.
+- The URL contains the password, so it is a secret: it goes only in `.env`, never in code, chat or git.
+- `sslmode=require` makes the connection encrypted; hosted databases refuse plain connections.
+- A host with `-pooler` goes through a connection pooler (many short app connections share a few real ones).
+
+**Commands (Neon SQL Editor):**
+- `SELECT 1;`: the smallest query; if it returns `1`, the database is up and you are connected.
+- `SELECT version();`: shows which PostgreSQL version Neon runs.
+
+## Step 5: .env and .env.example
+
+- `.env` holds real secrets for this machine only; it is git-ignored and never shared.
+- `.env.example` lists the variable names with empty values, so anyone can see what the app needs.
+- `.env` is plain `KEY=value` lines: no quotes, no spaces around `=`, one per line.
+- The variable name is a contract: the code reads exactly that name, so `DB_URL` vs `DATABASE_URL` matters.
+- Only an example file with no values is safe to commit; here we chose to keep both ignored.
+
+**Commands (cmd):**
+- `copy .env.example .env`: start a new `.env` from the template.
+- `git check-ignore -v .env`: confirm git ignores the file and see which rule does it.
+- `git status`: `.env` must never appear in the list.

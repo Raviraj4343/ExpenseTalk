@@ -40,12 +40,12 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: runtime vs dev dependencies, like `dependencies` vs `devDependencies` in package.json.
   Done when: `pip install -r requirements-dev.txt` works.
 
-- [ ] **Step 4: Neon database**
+- [x] **Step 4: Neon database**
   Build: no code. Create a free Neon project and copy its connection string.
   Learn: a hosted PostgreSQL database, and the parts of a connection URL (user, password, host, db, `sslmode=require`).
   Done when: `SELECT 1;` runs in Neon's SQL Editor.
 
-- [ ] **Step 5: .env and .env.example**
+- [x] **Step 5: .env and .env.example**
   Build: `.env.example` with `DATABASE_URL=` (no value). Copy it to `.env` and paste the real URL there.
   Learn: secrets stay out of git, and the example file documents which variables the app needs.
   Done when: `.env` exists and `git status` does not show it.
@@ -432,3 +432,5 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-19 | 1 | Added `.gitignore` for secrets, Python and frontend build files |
 | 2026-12-20 | 2 | Created `venv` (Python 3.13) and checked that git ignores it |
 | 2026-12-20 | 3 | Added `requirements.txt` (python-dotenv) and `requirements-dev.txt` (pytest), pinned and installed |
+| 2026-12-21 | 4 | Neon setup done by hand in the browser (no code); connection URL parts explained |
+| 2026-12-21 | 5 | Added `.env.example` (`DATABASE_URL=`); real URL in `.env`. Both stay git-ignored by choice |
