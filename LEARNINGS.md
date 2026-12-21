@@ -86,3 +86,14 @@
 - `python -m backend.db.connection`: connect to Neon and print the PostgreSQL version.
 - `nslookup <host> 1.1.1.1`: check whether a host name resolves, using a public DNS server.
 - `ipconfig /flushdns`: clear Windows' DNS cache after changing DNS settings.
+
+## Step 8: Create the table
+
+- Use `NUMERIC(10,2)` for money, never float: it stores exact decimals (Python gets a `Decimal`).
+- `NOT NULL` and `CHECK (...)` make the database itself reject bad data, whatever code sends it (unlike a Mongoose schema, which only guards that one app).
+- `GENERATED ALWAYS AS IDENTITY` auto-numbers ids; numbers used by failed or rolled-back inserts are skipped, so gaps are normal.
+- `TIMESTAMPTZ DEFAULT now()` lets the database fill in the time; `DATE` is just a day with no time.
+- `CREATE TABLE IF NOT EXISTS` makes the script safe to run again (idempotent).
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.db.schema`: create the `expenses` table (safe to repeat).
