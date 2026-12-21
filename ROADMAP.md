@@ -50,7 +50,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: secrets stay out of git, and the example file documents which variables the app needs.
   Done when: `.env` exists and `git status` does not show it.
 
-- [ ] **Step 6: Settings module**
+- [x] **Step 6: Settings module**
   Build: `backend/core/config.py`, which reads `DATABASE_URL` and stops with a clear error if it's missing.
   Learn: `load_dotenv()` + `os.getenv()`, failing fast on missing config, and running a file with `python -m`.
   Done when: `python -m backend.core.config` prints the database host (never the password).
@@ -434,3 +434,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-20 | 3 | Added `requirements.txt` (python-dotenv) and `requirements-dev.txt` (pytest), pinned and installed |
 | 2026-12-21 | 4 | Neon setup done by hand in the browser (no code); connection URL parts explained |
 | 2026-12-21 | 5 | Added `.env.example` (`DATABASE_URL=`); real URL in `.env`. Both stay git-ignored by choice |
+| 2026-12-21 | 6 | Added `backend/core/config.py`: loads `.env`, fails fast without `DATABASE_URL`, prints only the host |

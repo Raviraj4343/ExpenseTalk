@@ -62,3 +62,14 @@
 - `copy .env.example .env`: start a new `.env` from the template.
 - `git check-ignore -v .env`: confirm git ignores the file and see which rule does it.
 - `git status`: `.env` must never appear in the list.
+
+## Step 6: Settings module
+
+- `load_dotenv()` copies `.env` into the environment; `os.getenv("X")` reads it and returns `None` if missing (like `process.env.X`).
+- Fail fast: check required config once at startup and stop with a clear message, instead of crashing later deep in the code.
+- `if __name__ == "__main__":` runs only when the file is run directly, not when it is imported (like `require.main === module`).
+- `python -m backend.core.config` runs a file as a module from the project root, so `from backend...` imports work.
+- Never print or log a secret; print a harmless part (the host) to prove it loaded.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.core.config`: run the config file as a module and print the database host.
