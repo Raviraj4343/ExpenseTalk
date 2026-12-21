@@ -57,7 +57,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 
 ## Phase 2: Database (no AI yet)
 
-- [ ] **Step 7: Connect to PostgreSQL**
+- [x] **Step 7: Connect to PostgreSQL**
   Build: add `psycopg[binary]` to requirements, and `get_connection()` in `backend/db/connection.py`.
   Learn: how psycopg opens a connection, like `mongoose.connect()` but for SQL.
   Done when: `python -m backend.db.connection` prints the PostgreSQL version.
@@ -435,3 +435,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-21 | 4 | Neon setup done by hand in the browser (no code); connection URL parts explained |
 | 2026-12-21 | 5 | Added `.env.example` (`DATABASE_URL=`); real URL in `.env`. Both stay git-ignored by choice |
 | 2026-12-21 | 6 | Added `backend/core/config.py`: loads `.env`, fails fast without `DATABASE_URL`, prints only the host |
+| 2026-12-21 | 7 | Added `psycopg[binary]` and `get_connection()` in `backend/db/connection.py` |

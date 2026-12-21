@@ -73,3 +73,16 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.core.config`: run the config file as a module and print the database host.
+
+## Step 7: Connect to PostgreSQL
+
+- A driver (`psycopg`) is the library that speaks the database's network protocol, like `pg` or `mongoose` in Node.
+- `psycopg.connect(url)` opens one real connection; whoever opens it must close it.
+- `with ... as conn:` closes the connection automatically at the end of the block, even after an error (like `try/finally`).
+- `conn.execute(sql).fetchone()` runs SQL and returns one row as a tuple, so `row[0]` is the first column.
+- "failed to resolve host" is a DNS problem (name to IP), not a wrong password; switching DNS to 1.1.1.1 or 8.8.8.8 often fixes it.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.db.connection`: connect to Neon and print the PostgreSQL version.
+- `nslookup <host> 1.1.1.1`: check whether a host name resolves, using a public DNS server.
+- `ipconfig /flushdns`: clear Windows' DNS cache after changing DNS settings.
