@@ -130,3 +130,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.try_expenses`: add one expense, then print the newest 3 as JSON.
+
+## Step 12: get_total (no filters)
+
+- `SUM(column)` adds a column inside the database and always returns exactly one row, so `fetchone()` is safe.
+- `SUM` over zero rows is `NULL` (Python `None`), not 0: SQL treats "no rows" as "unknown".
+- `COALESCE(x, 0.00)` returns the first value that isn't NULL, like `x ?? 0` in JS.
+- Let the database do the math (one number comes back) instead of fetching every row and adding them in Python.
+- Keep one money format everywhere: totals are strings like `"1750.00"`, the same as amounts.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.try_expenses`: print the total, add 250, list, print the new total.

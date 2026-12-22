@@ -83,7 +83,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: why money is a `Decimal` and never a float (`0.1 + 0.2`), and how dates become ISO strings.
   Done when: listed expenses show `"amount": "250.00"` and `"date": "2026-12-18"`.
 
-- [ ] **Step 12: get_total (no filters)**
+- [x] **Step 12: get_total (no filters)**
   Build: `get_total()` that returns the sum of all expenses.
   Learn: `SUM()`, and why an empty table gives `NULL` (`COALESCE`).
   Done when: the total matches what you added.
@@ -440,3 +440,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-22 | 9 | Added `add_expense()` in `backend/services/expenses.py` (`%s` params, `RETURNING id`) and `scripts/try_expenses.py` |
 | 2026-12-22 | 10 | Added `list_expenses(limit=10)` with `dict_row`, newest first; script prints the newest 5 |
 | 2026-12-22 | 11 | Added `to_dict(row)`: `Decimal` and dates become strings; `list_expenses` returns JSON-friendly dicts |
+| 2026-12-22 | 12 | Added `get_total()` with `COALESCE(SUM(amount), 0.00)`; script prints the total before and after adding |
