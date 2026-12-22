@@ -152,3 +152,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.try_expenses`: add a transport expense, then print totals with different filters.
+
+## Step 14: delete_expense
+
+- A `DELETE` (or `UPDATE`) whose `WHERE` matches nothing is not an error; it just changes 0 rows.
+- `cursor.rowcount` is how many rows the last statement changed (like `deletedCount` in Mongoose or `rowCount` in `pg`).
+- Return `rowcount > 0` so the caller knows if anything really happened, instead of assuming success.
+- Always delete with `WHERE id = %s`: a `DELETE` without `WHERE` empties the whole table.
+- `conn.execute(...)` returns the cursor, so you can read `.rowcount` or call `.fetchone()` on it.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.try_expenses`: add one expense, delete it (True), delete it again (False), total unchanged.

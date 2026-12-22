@@ -18,6 +18,8 @@ LIMIT %s;
 # SUM of no rows is NULL, so COALESCE turns NULL into 0.00. The WHERE part is added in get_total.
 SELECT_TOTAL = "SELECT COALESCE(SUM(amount), 0.00) FROM expenses"
 
+DELETE_EXPENSE = "DELETE FROM expenses WHERE id = %s;"
+
 
 def add_expense(amount, category, date, note=None):
     """Save one expense and return its new id."""
@@ -66,3 +68,10 @@ def get_total(category=None, date_from=None, date_to=None):
     with get_connection() as conn:
         row = conn.execute(sql, params).fetchone()  # SUM always gives exactly one row
         return str(row[0])  # Decimal -> string, same as amounts in to_dict
+
+
+def delete_expense(expense_id):
+    """Delete one expense. Return True if it existed, False if there was no such id."""
+    with get_connection() as conn:
+        cur = conn.execute(DELETE_EXPENSE, (expense_id,))
+        return cur.rowcount > 0  # rows changed: 1 if deleted, 0 if the id didn't exist

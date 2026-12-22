@@ -93,7 +93,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: building a query from optional filters while keeping the values as parameters.
   Done when: totals are correct with and without filters.
 
-- [ ] **Step 14: delete_expense**
+- [x] **Step 14: delete_expense**
   Build: `delete_expense(expense_id)` that returns `True` or `False`.
   Learn: `rowcount` tells you how many rows a statement changed.
   Done when: an id that exists returns `True`, and a missing id returns `False`.
@@ -442,3 +442,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-22 | 11 | Added `to_dict(row)`: `Decimal` and dates become strings; `list_expenses` returns JSON-friendly dicts |
 | 2026-12-22 | 12 | Added `get_total()` with `COALESCE(SUM(amount), 0.00)`; script prints the total before and after adding |
 | 2026-12-22 | 13 | `get_total()` takes optional `category`, `date_from`, `date_to`; WHERE built from fixed pieces, values as params |
+| 2026-12-22 | 14 | Added `delete_expense(expense_id)` returning `rowcount > 0`; script adds, deletes twice (True, False) |

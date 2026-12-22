@@ -1,15 +1,12 @@
-import json
+from backend.services.expenses import add_expense, delete_expense, get_total
 
-from backend.services.expenses import add_expense, get_total, list_expenses
+print("Total before:", get_total())
 
-new_id = add_expense(100, "transport", "2026-12-20", note="taxi")
+new_id = add_expense(99, "other", "2026-12-22", note="to be deleted")
 print("Saved expense with id:", new_id)
+print("Total with it:", get_total())
 
-print(json.dumps(list_expenses(limit=3), indent=2))  # fails if a Decimal or date is left
+print("Delete it:", delete_expense(new_id))  # True: the row existed
+print("Delete it again:", delete_expense(new_id))  # False: already gone, but no error
 
-print("All:              ", get_total())
-print("Food only:        ", get_total(category="food"))
-print("Transport only:   ", get_total(category="transport"))
-print("From 2026-12-19:  ", get_total(date_from="2026-12-19"))
-print("Up to 2026-12-18: ", get_total(date_to="2026-12-18"))
-print("Food on 12-20:    ", get_total("food", "2026-12-20", "2026-12-20"))  # no match -> 0.00
+print("Total after:", get_total())  # back to the "before" number
