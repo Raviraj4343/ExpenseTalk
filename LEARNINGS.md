@@ -97,3 +97,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.db.schema`: create the `expenses` table (safe to repeat).
+
+## Step 9: add_expense
+
+- Never build SQL with f-strings: write `%s` placeholders and pass the values as a separate tuple, so psycopg sends them apart from the SQL (no SQL injection).
+- `%s` is psycopg's placeholder for any type (number, text, date); it is not Python's `%` string formatting.
+- `INSERT ... RETURNING id` gives back the new row's id in the same query (like `doc._id` after `Model.create()`).
+- `with get_connection() as conn:` commits the transaction when the block ends normally and rolls it back on an error.
+- Keep business logic (`services/`) separate from try-out scripts (`scripts/`): the app never imports scripts.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.try_expenses`: add one test expense and print its new id.

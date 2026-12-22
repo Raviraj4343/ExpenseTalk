@@ -68,7 +68,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: PostgreSQL types, `NOT NULL` and `CHECK` constraints. The database itself rejects bad data.
   Done when: `python -m backend.db.schema` runs and the table shows on Neon's Tables page.
 
-- [ ] **Step 9: add_expense**
+- [x] **Step 9: add_expense**
   Build: `add_expense(...)` in `backend/services/expenses.py`, and `scripts/try_expenses.py` to call it.
   Learn: `%s` parameters (never f-strings in SQL), `RETURNING id`, and `with conn:` committing a transaction.
   Done when: `python -m scripts.try_expenses` prints the new id.
@@ -437,3 +437,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-21 | 6 | Added `backend/core/config.py`: loads `.env`, fails fast without `DATABASE_URL`, prints only the host |
 | 2026-12-21 | 7 | Added `psycopg[binary]` and `get_connection()` in `backend/db/connection.py` (fixed JioFiber DNS by switching to 1.1.1.1) |
 | 2026-12-21 | 8 | Added `create_table()` in `backend/db/schema.py`; `expenses` table created on Neon, constraints checked |
+| 2026-12-22 | 9 | Added `add_expense()` in `backend/services/expenses.py` (`%s` params, `RETURNING id`) and `scripts/try_expenses.py` |
