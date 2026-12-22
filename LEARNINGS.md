@@ -141,3 +141,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.try_expenses`: print the total, add 250, list, print the new total.
+
+## Step 13: get_total with filters
+
+- Optional filters: collect fixed SQL pieces (`"category = %s"`) in one list and their values in another, then `" AND ".join(...)`.
+- Building SQL text is safe only when every piece is text WE wrote; user values always go in `params`, never into the string.
+- No filters means no `WHERE` at all; adding `WHERE` with nothing after it is a syntax error.
+- `date >= %s` and `date <= %s` are inclusive: both end days count.
+- psycopg accepts params as a list or a tuple; a list is easier when you build it step by step.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.try_expenses`: add a transport expense, then print totals with different filters.

@@ -15,8 +15,8 @@ ORDER BY date DESC, id DESC  -- newest day first; id breaks ties on the same day
 LIMIT %s;
 """
 
-# SUM of no rows is NULL, so COALESCE turns NULL into 0.00
-SELECT_TOTAL = "SELECT COALESCE(SUM(amount), 0.00) FROM expenses;"
+# SUM of no rows is NULL, so COALESCE turns NULL into 0.00. The WHERE part is added in get_total.
+SELECT_TOTAL = "SELECT COALESCE(SUM(amount), 0.00) FROM expenses"
 
 
 def add_expense(amount, category, date, note=None):
@@ -45,8 +45,24 @@ def list_expenses(limit=10):
         return [to_dict(row) for row in rows]  # like rows.map(toDict) in JS
 
 
-def get_total():
-    """Return the sum of all expenses as a string, e.g. "1250.00"."""
+def get_total(category=None, date_from=None, date_to=None):
+    """Return the sum of expenses as a string, e.g. "1250.00". Every filter is optional."""
+    conditions = []  # SQL pieces WE wrote, never user text
+    params = []  # the values, sent separately as always
+    if category:
+        conditions.append("category = %s")
+        params.append(category)
+    if date_from:
+        conditions.append("date >= %s")  # inclusive: that day counts
+        params.append(date_from)
+    if date_to:
+        conditions.append("date <= %s")
+        params.append(date_to)
+
+    sql = SELECT_TOTAL
+    if conditions:  # no filters -> no WHERE at all
+        sql += " WHERE " + " AND ".join(conditions)  # like conditions.join(" AND ") in JS
+
     with get_connection() as conn:
-        row = conn.execute(SELECT_TOTAL).fetchone()  # SUM always gives exactly one row
+        row = conn.execute(sql, params).fetchone()  # SUM always gives exactly one row
         return str(row[0])  # Decimal -> string, same as amounts in to_dict

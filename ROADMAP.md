@@ -88,7 +88,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: `SUM()`, and why an empty table gives `NULL` (`COALESCE`).
   Done when: the total matches what you added.
 
-- [ ] **Step 13: get_total with filters**
+- [x] **Step 13: get_total with filters**
   Build: optional `category`, `date_from` and `date_to`, building the `WHERE` part safely.
   Learn: building a query from optional filters while keeping the values as parameters.
   Done when: totals are correct with and without filters.
@@ -441,3 +441,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-22 | 10 | Added `list_expenses(limit=10)` with `dict_row`, newest first; script prints the newest 5 |
 | 2026-12-22 | 11 | Added `to_dict(row)`: `Decimal` and dates become strings; `list_expenses` returns JSON-friendly dicts |
 | 2026-12-22 | 12 | Added `get_total()` with `COALESCE(SUM(amount), 0.00)`; script prints the total before and after adding |
+| 2026-12-22 | 13 | `get_total()` takes optional `category`, `date_from`, `date_to`; WHERE built from fixed pieces, values as params |
