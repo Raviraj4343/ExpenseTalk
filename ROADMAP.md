@@ -73,7 +73,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: `%s` parameters (never f-strings in SQL), `RETURNING id`, and `with conn:` committing a transaction.
   Done when: `python -m scripts.try_expenses` prints the new id.
 
-- [ ] **Step 10: list_expenses**
+- [x] **Step 10: list_expenses**
   Build: `list_expenses(limit=10)`, newest first, using the `dict_row` row factory.
   Learn: `ORDER BY`, `LIMIT`, and getting rows back as dicts.
   Done when: the script prints your expenses.
@@ -438,3 +438,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-21 | 7 | Added `psycopg[binary]` and `get_connection()` in `backend/db/connection.py` (fixed JioFiber DNS by switching to 1.1.1.1) |
 | 2026-12-21 | 8 | Added `create_table()` in `backend/db/schema.py`; `expenses` table created on Neon, constraints checked |
 | 2026-12-22 | 9 | Added `add_expense()` in `backend/services/expenses.py` (`%s` params, `RETURNING id`) and `scripts/try_expenses.py` |
+| 2026-12-22 | 10 | Added `list_expenses(limit=10)` with `dict_row`, newest first; script prints the newest 5 |

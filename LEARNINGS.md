@@ -108,3 +108,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.try_expenses`: add one test expense and print its new id.
+
+## Step 10: list_expenses
+
+- psycopg returns rows as tuples by default; `row_factory=dict_row` returns dicts keyed by column name (like Mongoose documents).
+- `ORDER BY date DESC, id DESC` sorts newest first; the second column breaks ties.
+- `LIMIT %s` caps the rows returned, and the limit is a parameter too, never pasted into the SQL.
+- A one-value parameter tuple needs a trailing comma: `(limit,)`. `(limit)` is just `limit` in brackets.
+- `fetchone()` returns one row (or `None`); `fetchall()` returns a list of all rows.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.try_expenses`: add one expense, then print the newest 5 as dicts.
