@@ -163,3 +163,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.try_expenses`: add one expense, delete it (True), delete it again (False), total unchanged.
+
+## Step 15: Validate amount
+
+- `raise ValueError("clear message")` stops the function at once, like `throw new Error(...)` in JS.
+- Validate in code for clear messages and an early stop; keep the database `CHECK` as the safety net for any code that skips it.
+- Validate before opening a connection: bad input never reaches the database, and nothing gets saved.
+- `Decimal(str(x))`: going through `str()` keeps `0.1` exact; `Decimal(0.1)` would copy the float's rounding error.
+- `Decimal("abc")` raises `InvalidOperation`, not `ValueError`, so catch it and re-raise a clear `ValueError`.
+
+**Commands (cmd, venv active, project root):**
+- `python -c "from backend.services.expenses import add_expense; add_expense(-5, 'food', '2026-12-22')"`: should end with `ValueError: amount must be more than 0, got -5`.

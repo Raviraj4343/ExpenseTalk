@@ -98,7 +98,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: `rowcount` tells you how many rows a statement changed.
   Done when: an id that exists returns `True`, and a missing id returns `False`.
 
-- [ ] **Step 15: Validate amount**
+- [x] **Step 15: Validate amount**
   Build: `validate_amount()` in `backend/services/validation.py`, used by `add_expense`.
   Learn: raising `ValueError` with a clear message (like `throw new Error`). Code checks give clear
   messages, and the `CHECK` constraint is the safety net.
@@ -443,3 +443,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-22 | 12 | Added `get_total()` with `COALESCE(SUM(amount), 0.00)`; script prints the total before and after adding |
 | 2026-12-22 | 13 | `get_total()` takes optional `category`, `date_from`, `date_to`; WHERE built from fixed pieces, values as params |
 | 2026-12-22 | 14 | Added `delete_expense(expense_id)` returning `rowcount > 0`; script adds, deletes twice (True, False) |
+| 2026-12-22 | 15 | Added `validate_amount()` in `backend/services/validation.py`; `add_expense` checks the amount before connecting |
