@@ -119,3 +119,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.try_expenses`: add one expense, then print the newest 5 as dicts.
+
+## Step 11: Money and dates in Python
+
+- Never use float for money: `0.1 + 0.2` gives `0.30000000000000004`. `Decimal` is exact, and psycopg returns `NUMERIC` as `Decimal`.
+- `json.dumps()` can't handle `Decimal` or `date`; convert them first (`str(decimal)`, `d.isoformat()`).
+- Send money as a string (`"250.00"`), not a JSON number, so no float rounding happens on the way.
+- ISO 8601 (`"2026-12-18"`) is the standard date format for APIs; `.isoformat()` is like JS `toISOString()`.
+- `{**row, "key": new}` copies a dict and overrides some keys (like `{...row, key: v}` in JS); `[f(x) for x in xs]` is like `xs.map(f)`.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.try_expenses`: add one expense, then print the newest 3 as JSON.

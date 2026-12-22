@@ -24,8 +24,19 @@ def add_expense(amount, category, date, note=None):
         return row[0]  # RETURNING id gives back one row: (id,)
 
 
+def to_dict(row):
+    """Make one row JSON-friendly: Decimal and dates become strings."""
+    return {
+        **row,  # copy every column, then overwrite the ones JSON can't handle
+        "amount": str(row["amount"]),  # Decimal('250.00') -> "250.00", exact, no float
+        "date": row["date"].isoformat(),  # date(2026, 12, 18) -> "2026-12-18"
+        "created_at": row["created_at"].isoformat(),  # -> "2026-12-22T11:12:10.433160+00:00"
+    }
+
+
 def list_expenses(limit=10):
-    """Return the newest expenses as a list of dicts."""
+    """Return the newest expenses as a list of JSON-friendly dicts."""
     with get_connection() as conn:
         cur = conn.cursor(row_factory=dict_row)  # rows come back as dicts, not tuples
-        return cur.execute(SELECT_EXPENSES, (limit,)).fetchall()  # (limit,) is a 1-item tuple
+        rows = cur.execute(SELECT_EXPENSES, (limit,)).fetchall()  # (limit,) is a 1-item tuple
+        return [to_dict(row) for row in rows]  # like rows.map(toDict) in JS

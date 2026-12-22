@@ -78,7 +78,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: `ORDER BY`, `LIMIT`, and getting rows back as dicts.
   Done when: the script prints your expenses.
 
-- [ ] **Step 11: Money and dates in Python**
+- [x] **Step 11: Money and dates in Python**
   Build: a small `to_dict(row)` helper that makes `Decimal` and `date` values JSON-friendly.
   Learn: why money is a `Decimal` and never a float (`0.1 + 0.2`), and how dates become ISO strings.
   Done when: listed expenses show `"amount": "250.00"` and `"date": "2026-12-18"`.
@@ -439,3 +439,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-21 | 8 | Added `create_table()` in `backend/db/schema.py`; `expenses` table created on Neon, constraints checked |
 | 2026-12-22 | 9 | Added `add_expense()` in `backend/services/expenses.py` (`%s` params, `RETURNING id`) and `scripts/try_expenses.py` |
 | 2026-12-22 | 10 | Added `list_expenses(limit=10)` with `dict_row`, newest first; script prints the newest 5 |
+| 2026-12-22 | 11 | Added `to_dict(row)`: `Decimal` and dates become strings; `list_expenses` returns JSON-friendly dicts |
