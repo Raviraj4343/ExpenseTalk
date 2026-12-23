@@ -116,12 +116,12 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 
 ## Phase 3: Tests
 
-- [ ] **Step 18: Test database branch**
+- [x] **Step 18: Test database branch**
   Build: no code. Create a Neon branch named `test`, and add `TEST_DATABASE_URL` to `.env` and `.env.example`.
   Learn: a Neon branch is an instant copy of the database, so tests never touch real data.
   Done when: both URLs connect.
 
-- [ ] **Step 19: First pytest test**
+- [x] **Step 19: First pytest test**
   Build: `tests/test_validation.py` with tests for the three validators (no database needed).
   Learn: how pytest finds tests, plain `assert`, and `pytest.raises`.
   Done when: `python -m pytest -v` passes.
@@ -446,3 +446,5 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-22 | 15 | Added `validate_amount()` in `backend/services/validation.py`; `add_expense` checks the amount before connecting |
 | 2026-12-24 | 16 | Added `CATEGORIES` (7 categories) and `validate_category()` (strip + lowercase); `add_expense` uses it |
 | 2026-12-24 | 17 | Added `validate_date()` with `date.fromisoformat`; `add_expense` now validates amount, category and date |
+| 2026-12-24 | 18 | Created Neon branch `test`; `TEST_DATABASE_URL` in `.env` and `.env.example`; both URLs connect (different hosts) |
+| 2026-12-24 | 19 | Added `tests/test_validation.py`: 13 tests for the 3 validators (`assert`, `pytest.raises`, `parametrize`), all pass |

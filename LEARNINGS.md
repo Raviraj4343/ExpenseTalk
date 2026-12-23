@@ -209,3 +209,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -c "import os, psycopg; from dotenv import load_dotenv; load_dotenv(); print(psycopg.connect(os.getenv('TEST_DATABASE_URL')).info.host)"`: connect to the test branch and print its host.
+
+## Step 19: First pytest test
+
+- pytest finds tests by name: files `test_*.py`, functions `test_*` (like `test("...", () => {})` in Jest).
+- A plain `assert a == b` is the whole check; when it fails, pytest shows both values (like `expect(a).toBe(b)`).
+- `with pytest.raises(ValueError):` passes only if that error happens inside the block (like `.toThrow()`); `match=` checks the message.
+- `@pytest.mark.parametrize("x", [...])` runs one test once per value, so each bad input shows up as its own result.
+- Pure functions (no database, no network) are the easiest and fastest to test: 13 tests in under 0.1 s.
+
+**Commands (cmd, venv active, project root):**
+- `python -m pytest -v`: run all tests and list each one with PASSED or FAILED.
+- `python -m pytest -v -k date`: run only the tests whose name contains "date".
