@@ -221,3 +221,15 @@
 **Commands (cmd, venv active, project root):**
 - `python -m pytest -v`: run all tests and list each one with PASSED or FAILED.
 - `python -m pytest -v -k date`: run only the tests whose name contains "date".
+
+## Step 20: Database fixture
+
+- A fixture is setup code a test gets by naming it as a parameter (`def test_x(db):`), like an opt-in `beforeEach`.
+- `conftest.py` is loaded by pytest automatically; its fixtures work in every test file without importing them.
+- `monkeypatch.setattr(module, "NAME", value)` swaps a value for one test and restores it afterwards (like `jest.spyOn` + restore).
+- Patch the name where it's READ: `get_connection()` reads `connection.DATABASE_URL`, so that's the one to swap.
+- `TRUNCATE ... RESTART IDENTITY` empties the table and resets ids, so every test starts from the same clean state.
+- Add a guard that refuses to run if the test URL is missing or equals the real one: tests delete data.
+
+**Commands (cmd, venv active, project root):**
+- `python -m pytest -v`: run all tests (database tests use the `test` branch).

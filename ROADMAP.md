@@ -126,7 +126,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: how pytest finds tests, plain `assert`, and `pytest.raises`.
   Done when: `python -m pytest -v` passes.
 
-- [ ] **Step 20: Database fixture**
+- [x] **Step 20: Database fixture**
   Build: `tests/conftest.py` with a fixture that switches to `TEST_DATABASE_URL`, creates the table
   and runs `TRUNCATE` before each test.
   Learn: fixtures (like `beforeEach`), `monkeypatch`, and why every test starts with a clean table.
@@ -448,3 +448,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-24 | 17 | Added `validate_date()` with `date.fromisoformat`; `add_expense` now validates amount, category and date |
 | 2026-12-24 | 18 | Created Neon branch `test`; `TEST_DATABASE_URL` in `.env` and `.env.example`; both URLs connect (different hosts) |
 | 2026-12-24 | 19 | Added `tests/test_validation.py`: 13 tests for the 3 validators (`assert`, `pytest.raises`, `parametrize`), all pass |
+| 2026-12-24 | 20 | Added `tests/conftest.py` `db` fixture (monkeypatch URL to test branch, create table, TRUNCATE) and a first DB test |
