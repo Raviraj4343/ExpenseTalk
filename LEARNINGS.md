@@ -174,3 +174,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -c "from backend.services.expenses import add_expense; add_expense(-5, 'food', '2026-12-22')"`: should end with `ValueError: amount must be more than 0, got -5`.
+
+## Step 16: Validate category
+
+- Keep a fixed list in ONE place (single source of truth); validation, and later the AI tool's `enum`, read the same constant.
+- A tuple `(...)` is a list that can't be changed, a good fit for constants (like `Object.freeze([...])`).
+- `x in CATEGORIES` checks membership, like `CATEGORIES.includes(x)` in JS.
+- Normalize before checking (`.strip().lower()`), so `" Food "` and `"food"` don't become two different categories.
+- Put the allowed values in the error message: a person or an AI model can fix the input from it.
+
+**Commands (cmd, venv active, project root):**
+- `python -c "from backend.services.validation import validate_category; print(validate_category(' Food '))"`: prints `food`.
+- `python -c "from backend.services.validation import validate_category; validate_category('pizza')"`: ends with a `ValueError` listing the allowed categories.

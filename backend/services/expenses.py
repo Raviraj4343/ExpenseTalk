@@ -1,7 +1,7 @@
 from psycopg.rows import dict_row
 
 from backend.db.connection import get_connection
-from backend.services.validation import validate_amount
+from backend.services.validation import validate_amount, validate_category
 
 INSERT_EXPENSE = """
 INSERT INTO expenses (amount, category, note, date)
@@ -25,6 +25,7 @@ DELETE_EXPENSE = "DELETE FROM expenses WHERE id = %s;"
 def add_expense(amount, category, date, note=None):
     """Save one expense and return its new id."""
     amount = validate_amount(amount)  # check BEFORE connecting: bad input never reaches the DB
+    category = validate_category(category)
     with get_connection() as conn:  # leaving the block commits; an error rolls back
         # values go as a separate tuple: psycopg sends them apart from the SQL (no injection)
         row = conn.execute(INSERT_EXPENSE, (amount, category, note, date)).fetchone()

@@ -104,7 +104,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   messages, and the `CHECK` constraint is the safety net.
   Done when: `add_expense(-5, ...)` raises a clear error and saves nothing.
 
-- [ ] **Step 16: Validate category**
+- [x] **Step 16: Validate category**
   Build: a `CATEGORIES` constant and `validate_category()`.
   Learn: keeping a fixed list in one place, which the AI tools will use later too.
   Done when: `"pizza"` as a category is rejected, and `"food"` is accepted.
@@ -444,3 +444,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-22 | 13 | `get_total()` takes optional `category`, `date_from`, `date_to`; WHERE built from fixed pieces, values as params |
 | 2026-12-22 | 14 | Added `delete_expense(expense_id)` returning `rowcount > 0`; script adds, deletes twice (True, False) |
 | 2026-12-22 | 15 | Added `validate_amount()` in `backend/services/validation.py`; `add_expense` checks the amount before connecting |
+| 2026-12-24 | 16 | Added `CATEGORIES` (7 categories) and `validate_category()` (strip + lowercase); `add_expense` uses it |
