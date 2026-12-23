@@ -132,7 +132,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: fixtures (like `beforeEach`), `monkeypatch`, and why every test starts with a clean table.
   Done when: tests run against the `test` branch only.
 
-- [ ] **Step 21: Tests for add and list**
+- [x] **Step 21: Tests for add and list**
   Build: `tests/test_expenses.py`.
   Learn: arrange, act, assert.
   Done when: all tests pass.
@@ -449,3 +449,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-24 | 18 | Created Neon branch `test`; `TEST_DATABASE_URL` in `.env` and `.env.example`; both URLs connect (different hosts) |
 | 2026-12-24 | 19 | Added `tests/test_validation.py`: 13 tests for the 3 validators (`assert`, `pytest.raises`, `parametrize`), all pass |
 | 2026-12-24 | 20 | Added `tests/conftest.py` `db` fixture (monkeypatch URL to test branch, create table, TRUNCATE) and a first DB test |
+| 2026-12-24 | 21 | Added 4 AAA tests for `add_expense` and `list_expenses` (id, fields, order + limit, bad input saves nothing); 18 pass |

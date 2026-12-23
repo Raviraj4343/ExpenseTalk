@@ -233,3 +233,16 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m pytest -v`: run all tests (database tests use the `test` branch).
+
+## Step 21: Tests for add and list
+
+- Arrange, Act, Assert: set up the state, call the ONE thing under test, check the result; keep the three parts visibly apart.
+- A known clean start (the `db` fixture) lets you assert exact values, like "the first id is 1".
+- One behavior per test, with a name that says it: when a test fails, its name tells you what broke.
+- `[x] = some_list` unpacks exactly one item and fails if there are 0 or 2+; a short way to assert "exactly one".
+- Test the failure path too: a rejected input must leave the database unchanged.
+- Database tests are much slower than pure ones (each call opens a new connection over the network).
+
+**Commands (cmd, venv active, project root):**
+- `python -m pytest -v tests/test_expenses.py`: run only the database tests.
+- `python -m pytest -q`: run everything, one dot per passing test.
