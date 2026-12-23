@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal, InvalidOperation
 
 # The ONE list of allowed categories. The AI tools will use it too (as an enum).
@@ -21,3 +22,13 @@ def validate_category(category):
     if value not in CATEGORIES:  # like !CATEGORIES.includes(value)
         raise ValueError(f"category must be one of {', '.join(CATEGORIES)}; got {category!r}")
     return value
+
+
+def validate_date(value):
+    """Return a real date from "YYYY-MM-DD", or raise ValueError with a clear message."""
+    if isinstance(value, date):  # already a date object: nothing to parse
+        return value
+    try:
+        return date.fromisoformat(str(value).strip())  # "2026-12-18" -> date(2026, 12, 18)
+    except ValueError:  # bad format, month 13, Feb 30, ...
+        raise ValueError(f"date must be a real day as YYYY-MM-DD, got {value!r}")

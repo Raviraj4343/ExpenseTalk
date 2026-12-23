@@ -109,7 +109,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: keeping a fixed list in one place, which the AI tools will use later too.
   Done when: `"pizza"` as a category is rejected, and `"food"` is accepted.
 
-- [ ] **Step 17: Validate date**
+- [x] **Step 17: Validate date**
   Build: `validate_date()` using `date.fromisoformat`.
   Learn: parsing and checking dates before they reach the database.
   Done when: `"2026-13-40"` is rejected.
@@ -445,3 +445,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-22 | 14 | Added `delete_expense(expense_id)` returning `rowcount > 0`; script adds, deletes twice (True, False) |
 | 2026-12-22 | 15 | Added `validate_amount()` in `backend/services/validation.py`; `add_expense` checks the amount before connecting |
 | 2026-12-24 | 16 | Added `CATEGORIES` (7 categories) and `validate_category()` (strip + lowercase); `add_expense` uses it |
+| 2026-12-24 | 17 | Added `validate_date()` with `date.fromisoformat`; `add_expense` now validates amount, category and date |

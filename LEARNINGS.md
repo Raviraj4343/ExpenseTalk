@@ -186,3 +186,15 @@
 **Commands (cmd, venv active, project root):**
 - `python -c "from backend.services.validation import validate_category; print(validate_category(' Food '))"`: prints `food`.
 - `python -c "from backend.services.validation import validate_category; validate_category('pizza')"`: ends with a `ValueError` listing the allowed categories.
+
+## Step 17: Validate date
+
+- Parse, don't just check: `date.fromisoformat("2026-12-18")` turns text into a real `date`, or raises `ValueError` if it isn't one.
+- Python's date rules reject impossible days (month 13, Feb 30) and know leap years; JS `new Date()` silently rolls Feb 30 over to March.
+- Catch the library's low-level message and raise one clear message that says the expected format (`YYYY-MM-DD`).
+- `isinstance(value, date)` checks a value's type (like `value instanceof Date` in JS).
+- Return the parsed value, so the rest of the code (and the database) always gets the same clean type.
+
+**Commands (cmd, venv active, project root):**
+- `python -c "from backend.services.validation import validate_date; validate_date('2026-13-40')"`: ends with `ValueError: date must be a real day as YYYY-MM-DD`.
+- `python -c "from backend.services.validation import validate_date; print(repr(validate_date('2026-12-18')))"`: prints `datetime.date(2026, 12, 18)`.
