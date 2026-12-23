@@ -198,3 +198,14 @@
 **Commands (cmd, venv active, project root):**
 - `python -c "from backend.services.validation import validate_date; validate_date('2026-13-40')"`: ends with `ValueError: date must be a real day as YYYY-MM-DD`.
 - `python -c "from backend.services.validation import validate_date; print(repr(validate_date('2026-12-18')))"`: prints `datetime.date(2026, 12, 18)`.
+
+## Step 18: Test database branch
+
+- A Neon branch is an instant copy of the database (schema + data) with its own connection URL, like a git branch for data.
+- Tests must never run against real data: they create, delete and empty tables.
+- One codebase, two URLs: the code stays the same, only the URL changes (`DATABASE_URL` vs `TEST_DATABASE_URL`).
+- Every new setting goes into `.env.example` with an empty value, so others know the app needs it.
+- A branch starts as a copy, so tests must still clean their own data before each run (coming in Step 20).
+
+**Commands (cmd, venv active, project root):**
+- `python -c "import os, psycopg; from dotenv import load_dotenv; load_dotenv(); print(psycopg.connect(os.getenv('TEST_DATABASE_URL')).info.host)"`: connect to the test branch and print its host.
