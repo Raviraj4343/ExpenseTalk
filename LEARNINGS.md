@@ -246,3 +246,16 @@
 **Commands (cmd, venv active, project root):**
 - `python -m pytest -v tests/test_expenses.py`: run only the database tests.
 - `python -m pytest -q`: run everything, one dot per passing test.
+
+## Step 22: Tests for total and delete
+
+- Edge cases are inputs at the limits: empty table, no match, missing id, the first and last day of a range. Bugs hide there.
+- Pick test data where every wrong answer gives a different number, so a broken filter can't pass by luck.
+- After a delete, check what is LEFT as well as the return value: a missing `WHERE` would also return `True`.
+- `assert x is True` is stricter than `assert x`: it fails if the function returns 1 or some other truthy value.
+- "Nothing happened" is a result worth testing: deleting a missing id returns `False` and keeps the other rows.
+- A safety guard in the test setup pays off: it stopped the tests when the test URL was the real database.
+
+**Commands (cmd, venv active, project root):**
+- `python -m pytest -v -k "total or delete"`: run only the tests whose name contains "total" or "delete".
+- `python -m pytest -v`: run all 22 tests.

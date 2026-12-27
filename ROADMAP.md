@@ -137,7 +137,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: arrange, act, assert.
   Done when: all tests pass.
 
-- [ ] **Step 22: Tests for total and delete**
+- [x] **Step 22: Tests for total and delete**
   Build: more tests in `tests/test_expenses.py`.
   Learn: testing edge cases (empty table, missing id).
   Done when: all tests pass.
@@ -450,3 +450,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-24 | 19 | Added `tests/test_validation.py`: 13 tests for the 3 validators (`assert`, `pytest.raises`, `parametrize`), all pass |
 | 2026-12-24 | 20 | Added `tests/conftest.py` `db` fixture (monkeypatch URL to test branch, create table, TRUNCATE) and a first DB test |
 | 2026-12-24 | 21 | Added 4 AAA tests for `add_expense` and `list_expenses` (id, fields, order + limit, bad input saves nothing); 18 pass |
+| 2026-12-27 | 22 | Added 4 tests for `get_total` and `delete_expense` (empty table, filters, only that row deleted, missing id); 22 pass |
