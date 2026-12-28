@@ -284,3 +284,15 @@
 - `pip install -r requirements-dev.txt`: install everything, runtime and dev.
 - `python -c "import groq; print(groq.__version__)"`: print the installed SDK version.
 - `pip show groq`: show the package's version and what it depends on.
+
+## Step 24: First LLM call
+
+- A chat request needs two things: a model name and a list of messages, each with a `role` and `content`.
+- The reply text is at `response.choices[0].message.content`; `choices` is a list because an API can offer several answers.
+- `finish_reason` says why the model stopped: `stop` = finished, `length` = cut off by the token limit, `tool_calls` = wants a tool.
+- Put the LLM call behind one small function, so the rest of the app doesn't depend on one provider's SDK.
+- The same question can get a different answer each time, so never test for exact reply text.
+- A wrong key fails only when the request is sent (401), not when the client is created.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.llm.client`: send "Hello" to the model and print its reply.

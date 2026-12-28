@@ -154,7 +154,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: an SDK is a ready-made client for an HTTP API, so you don't write the requests by hand.
   Done when: `python -c "import groq; print(groq.__version__)"` prints the version.
 
-- [ ] **Step 24: First LLM call**
+- [x] **Step 24: First LLM call**
   Build: `chat(messages)` in `backend/llm/client.py`.
   Learn: a chat completion request and the shape of the response.
   Done when: `python -m backend.llm.client` prints a reply to "Hello".
@@ -458,3 +458,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-27 | 22 | Added 4 tests for `get_total` and `delete_expense` (empty table, filters, only that row deleted, missing id); 22 pass |
 | 2026-12-28 | 23a | Split Step 23 into 23a/23b; `config.py` reads `GROQ_API_KEY` (optional) and `GROQ_MODEL` (default `openai/gpt-oss-20b`), prints only found/MISSING |
 | 2026-12-28 | 23b | Added `groq==1.7.0` to `requirements.txt` and installed it; the client builds with our key (no call made yet) |
+| 2026-12-28 | 24 | Added `chat(messages)` in `backend/llm/client.py`, returning the first choice; first real reply from Groq |
