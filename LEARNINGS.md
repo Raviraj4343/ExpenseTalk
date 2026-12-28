@@ -307,3 +307,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.try_history`: ask "What is my name?" without and with the history.
+
+## Step 26: System prompt with today's date
+
+- A model has no clock: it knows today's date only if some text in the request says it.
+- The provider may add hidden text: Groq gives gpt-oss a system message with a date. Don't rely on it; other models may not get one.
+- Send your own date, so you control it (and its time zone). In our test the model used our date over the hidden one.
+- Build the prompt in a function and call it per request; a constant would keep the date the server started on.
+- Include the weekday too: it helps with "last Friday".
+- If a demo "proves" something, check it can fail: put in a fake date and see if the answer changes.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.llm.prompts`: print the system prompt and ask for yesterday's date.

@@ -164,7 +164,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: the `system`, `user` and `assistant` roles. The model is stateless: you send the history every time.
   Done when: the model remembers your name only when the history is sent.
 
-- [ ] **Step 26: System prompt with today's date**
+- [x] **Step 26: System prompt with today's date**
   Build: `build_system_prompt()` in `backend/llm/prompts.py`.
   Learn: the model doesn't know today's date unless you tell it.
   Done when: "what was the date yesterday?" gives the correct date.
@@ -460,3 +460,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-28 | 23b | Added `groq==1.7.0` to `requirements.txt` and installed it; the client builds with our key (no call made yet) |
 | 2026-12-28 | 24 | Added `chat(messages)` in `backend/llm/client.py`, returning the first choice; first real reply from Groq |
 | 2026-12-28 | 25 | Added `scripts/try_history.py`: the model knows the name only when the history is sent |
+| 2026-12-28 | 26 | Added `build_system_prompt()` in `backend/llm/prompts.py` with today's date; found that Groq already adds a date for gpt-oss, but ours wins |
