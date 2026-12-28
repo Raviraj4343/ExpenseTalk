@@ -149,7 +149,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: how API keys are loaded at runtime and never written in code.
   Done when: `python -m backend.core.config` shows the key as found (never print the key itself).
 
-- [ ] **Step 23b: Groq SDK**
+- [x] **Step 23b: Groq SDK**
   Build: add `groq` to `requirements.txt` and install it.
   Learn: an SDK is a ready-made client for an HTTP API, so you don't write the requests by hand.
   Done when: `python -c "import groq; print(groq.__version__)"` prints the version.
@@ -457,3 +457,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-24 | 21 | Added 4 AAA tests for `add_expense` and `list_expenses` (id, fields, order + limit, bad input saves nothing); 18 pass |
 | 2026-12-27 | 22 | Added 4 tests for `get_total` and `delete_expense` (empty table, filters, only that row deleted, missing id); 22 pass |
 | 2026-12-28 | 23a | Split Step 23 into 23a/23b; `config.py` reads `GROQ_API_KEY` (optional) and `GROQ_MODEL` (default `openai/gpt-oss-20b`), prints only found/MISSING |
+| 2026-12-28 | 23b | Added `groq==1.7.0` to `requirements.txt` and installed it; the client builds with our key (no call made yet) |

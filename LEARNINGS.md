@@ -271,3 +271,16 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.core.config`: show the database host, whether the Groq key was found, and the model.
+
+## Step 23b: Groq SDK
+
+- An SDK is a ready-made client for an HTTP API: it builds the URL, headers and JSON, and turns replies into objects.
+- Underneath it's still plain HTTP: a POST with `Authorization: Bearer <key>`, like axios or fetch.
+- Creating a client sends nothing; the network is used only when you call a method on it.
+- Pin exact versions (`groq==1.7.0`) so every install gets the same code; an SDK update can change behavior.
+- A package brings its own dependencies (`httpx`, `pydantic`, ...); list only the ones you import yourself.
+
+**Commands (cmd, venv active, project root):**
+- `pip install -r requirements-dev.txt`: install everything, runtime and dev.
+- `python -c "import groq; print(groq.__version__)"`: print the installed SDK version.
+- `pip show groq`: show the package's version and what it depends on.
