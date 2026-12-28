@@ -159,7 +159,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: a chat completion request and the shape of the response.
   Done when: `python -m backend.llm.client` prints a reply to "Hello".
 
-- [ ] **Step 25: Roles and history**
+- [x] **Step 25: Roles and history**
   Build: `scripts/try_history.py` that sends a short conversation.
   Learn: the `system`, `user` and `assistant` roles. The model is stateless: you send the history every time.
   Done when: the model remembers your name only when the history is sent.
@@ -459,3 +459,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-28 | 23a | Split Step 23 into 23a/23b; `config.py` reads `GROQ_API_KEY` (optional) and `GROQ_MODEL` (default `openai/gpt-oss-20b`), prints only found/MISSING |
 | 2026-12-28 | 23b | Added `groq==1.7.0` to `requirements.txt` and installed it; the client builds with our key (no call made yet) |
 | 2026-12-28 | 24 | Added `chat(messages)` in `backend/llm/client.py`, returning the first choice; first real reply from Groq |
+| 2026-12-28 | 25 | Added `scripts/try_history.py`: the model knows the name only when the history is sent |

@@ -296,3 +296,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.llm.client`: send "Hello" to the model and print its reply.
+
+## Step 25: Roles and history
+
+- The model is stateless: it remembers nothing between calls and sees only the messages in this request.
+- "Memory" in a chat app is our code keeping a list and sending the whole list every time.
+- `system` = our rules for the model, `user` = what the person typed, `assistant` = what the model said earlier.
+- After each reply, append it as an `assistant` message, or the model won't know what it said.
+- Longer history means more tokens per call: slower, more expensive, and limited by the context window.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.try_history`: ask "What is my name?" without and with the history.
