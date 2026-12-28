@@ -259,3 +259,15 @@
 **Commands (cmd, venv active, project root):**
 - `python -m pytest -v -k "total or delete"`: run only the tests whose name contains "total" or "delete".
 - `python -m pytest -v`: run all 22 tests.
+
+## Step 23a: Groq key and settings
+
+- An API key is a password for a service: whoever has it can use your account, so it lives only in `.env`.
+- Code knows only the NAME of a secret; the value is read from the environment when the program starts.
+- To check a secret, print "found" or "MISSING", never the value: terminal output and logs get shared.
+- Fail fast only on settings everything needs; a setting one part needs can be checked where it's used.
+- `os.getenv("X") or "default"` also covers an empty `X=` line; `os.getenv("X", "default")` would return "".
+- Keep the model name in config: providers retire models, and then you change one setting, not the code.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.core.config`: show the database host, whether the Groq key was found, and the model.
