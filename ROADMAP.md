@@ -169,7 +169,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: the model doesn't know today's date unless you tell it.
   Done when: "what was the date yesterday?" gives the correct date.
 
-- [ ] **Step 27: Describe one tool**
+- [x] **Step 27: Describe one tool**
   Build: `scripts/first_tool_call.py` with a JSON schema for `add_expense`.
   Learn: a tool is a name, a description and JSON Schema parameters. The description is a prompt.
   Done when: the script prints the schema as valid JSON.
@@ -461,3 +461,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-28 | 24 | Added `chat(messages)` in `backend/llm/client.py`, returning the first choice; first real reply from Groq |
 | 2026-12-28 | 25 | Added `scripts/try_history.py`: the model knows the name only when the history is sent |
 | 2026-12-28 | 26 | Added `build_system_prompt()` in `backend/llm/prompts.py` with today's date; found that Groq already adds a date for gpt-oss, but ours wins |
+| 2026-12-29 | 27 | Added `scripts/first_tool_call.py`: `ADD_EXPENSE_TOOL` JSON Schema (category `enum` from `CATEGORIES`), printed as valid JSON |

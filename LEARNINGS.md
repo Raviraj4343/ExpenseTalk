@@ -319,3 +319,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.llm.prompts`: print the system prompt and ask for yesterday's date.
+
+## Step 27: Describe one tool
+
+- A tool has three parts: a name, a description, and parameters written as JSON Schema.
+- The model never sees your Python code, only this description of it.
+- Descriptions are prompts: they tell the model when to use the tool and how to fill in each field.
+- `enum` lists the allowed values, and `required` lists the fields that must be there.
+- Reuse the validator's category list in the `enum`, so the two can't drift apart.
+- A schema guides the model but guarantees nothing, so the service must still validate.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.first_tool_call`: print the `add_expense` tool schema as JSON.
