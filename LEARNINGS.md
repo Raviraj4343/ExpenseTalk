@@ -331,3 +331,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.first_tool_call`: print the `add_expense` tool schema as JSON.
+
+## Step 28: See the tool call
+
+- The model never runs code. It only replies "please call this function with these arguments".
+- Send the descriptions with `tools=[...]`; the model decides by itself whether to use one.
+- `finish_reason` is `tool_calls` when it wants a tool, and `stop` when it simply answers.
+- With a tool call, `message.content` is usually `None`; the request is in `message.tool_calls` (a list).
+- `arguments` is a JSON string, not a dict, so it must be parsed before use.
+- Each call has an `id`, used later to match our result to the request.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.first_tool_call`: send "spent 250 on pizza yesterday" and print the tool call (saves nothing; replaces Step 27's schema print).

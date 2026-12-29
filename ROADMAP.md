@@ -174,7 +174,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: a tool is a name, a description and JSON Schema parameters. The description is a prompt.
   Done when: the script prints the schema as valid JSON.
 
-- [ ] **Step 28: See the tool call**
+- [x] **Step 28: See the tool call**
   Build: send "spent 250 on pizza yesterday" with `tools=[...]` and print `tool_calls`. Don't run anything.
   Learn: the model doesn't run code. It only *asks* you to run a function.
   Done when: the function name and arguments are printed.
@@ -462,3 +462,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-28 | 25 | Added `scripts/try_history.py`: the model knows the name only when the history is sent |
 | 2026-12-28 | 26 | Added `build_system_prompt()` in `backend/llm/prompts.py` with today's date; found that Groq already adds a date for gpt-oss, but ours wins |
 | 2026-12-29 | 27 | Added `scripts/first_tool_call.py`: `ADD_EXPENSE_TOOL` JSON Schema (category `enum` from `CATEGORIES`), printed as valid JSON |
+| 2026-12-29 | 28 | `chat()` takes optional `tools`; `scripts/first_tool_call.py` sends the pizza message and prints the `add_expense` tool call (nothing is run) |

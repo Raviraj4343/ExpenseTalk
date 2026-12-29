@@ -1,5 +1,5 @@
-import json
-
+from backend.llm.client import chat
+from backend.llm.prompts import build_system_prompt
 from backend.services.validation import CATEGORIES
 
 # This describes add_expense to the model. It's only data: nothing here can run the function.
@@ -27,4 +27,16 @@ ADD_EXPENSE_TOOL = {
 }
 
 if __name__ == "__main__":  # only runs with: python -m scripts.first_tool_call
-    print(json.dumps(ADD_EXPENSE_TOOL, indent=2))  # like JSON.stringify(tool, null, 2) in JS
+    messages = [
+        {"role": "system", "content": build_system_prompt()},  # has today's date, for "yesterday"
+        {"role": "user", "content": "Hi how are you?"},
+    ]
+    choice = chat(messages, tools=[ADD_EXPENSE_TOOL])  # a list: the model can get many tools
+
+    print("Finish reason:", choice.finish_reason)  # "tool_calls" = it wants us to run something
+    print("Content:      ", choice.message.content)  # usually None: a request, not an answer
+    for call in choice.message.tool_calls or []:  # None when the model just answers with text
+        print("Call id:      ", call.id)
+        print("Function:     ", call.function.name)
+        print("Arguments:    ", call.function.arguments, type(call.function.arguments))
+    # We only print the request. Nothing is saved: the model can't run add_expense, only we can.
