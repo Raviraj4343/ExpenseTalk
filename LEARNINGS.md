@@ -343,3 +343,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.first_tool_call`: send "spent 250 on pizza yesterday" and print the tool call (saves nothing; replaces Step 27's schema print).
+
+## Step 29: Run the tool once
+
+- The model asks, our code acts: we parse the arguments and call the real function ourselves.
+- `json.loads()` turns the arguments string into a dict, like `JSON.parse()` in JS.
+- `add_expense(**args)` spreads the dict into named arguments, so the schema names must match the function's.
+- Check the tool name first, and only run functions you know.
+- Treat the model's arguments like user input: validate them before they reach the database.
+- A tool with side effects runs for real every time: running the script twice saves two expenses.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.first_tool_call`: send the pizza message, run `add_expense`, and print the newest expenses (saves a real row each time).

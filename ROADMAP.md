@@ -179,7 +179,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: the model doesn't run code. It only *asks* you to run a function.
   Done when: the function name and arguments are printed.
 
-- [ ] **Step 29: Run the tool once**
+- [x] **Step 29: Run the tool once**
   Build: `json.loads` the arguments and call `add_expense(**args)`.
   Learn: the arguments arrive as a JSON string and must be parsed and checked.
   Done when: the expense appears in the database.
@@ -463,3 +463,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-28 | 26 | Added `build_system_prompt()` in `backend/llm/prompts.py` with today's date; found that Groq already adds a date for gpt-oss, but ours wins |
 | 2026-12-29 | 27 | Added `scripts/first_tool_call.py`: `ADD_EXPENSE_TOOL` JSON Schema (category `enum` from `CATEGORIES`), printed as valid JSON |
 | 2026-12-29 | 28 | `chat()` takes optional `tools`; `scripts/first_tool_call.py` sends the pizza message and prints the `add_expense` tool call (nothing is run) |
+| 2026-12-29 | 29 | `scripts/first_tool_call.py` parses the arguments with `json.loads`, checks the tool name and runs `add_expense(**args)`; checked on the `test` branch |
