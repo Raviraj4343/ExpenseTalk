@@ -355,3 +355,26 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.first_tool_call`: send the pizza message, run `add_expense`, and print the newest expenses (saves a real row each time).
+
+## Step 30: Send the result back
+
+- One tool round takes two LLM calls: the first asks for the tool, the second reads the result and answers.
+- The order matters: system, user, assistant (with `tool_calls`), tool, then the final reply.
+- Append the assistant's tool request to the history too, or the tool result has nothing to answer.
+- `tool_call_id` links a result to its request, which matters when the model asks for several tools at once.
+- A tool result is just text in the conversation; `json.dumps()` turns a dict into that text.
+- The model knows only what the result says, so report honestly what happened, including failures.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.first_tool_call`: run the tool, send the result back, and print the model's final reply (saves a real row each time).
+
+## Step 31: Text reply vs tool call
+
+- Attaching tools does not force a tool call: the model chooses between answering directly and asking for a tool.
+- Check `finish_reason` right after each call: `"tool_calls"` means run the requested tools; `"stop"` means you already have the final answer.
+- A normal text reply needs only one LLM call and returns immediately — no tool runs and no second call is sent.
+- Use an early return for the non-tool branch so the tool-handling code stays flat and easy to read.
+- Guarding on `finish_reason` (not assuming `tool_calls` is always present) keeps chat messages like `"hello"` from crashing.
+
+**Commands (cmd, venv active, project root):**
+- `python -m scripts.first_tool_call`: sends `"hello"` (expects `stop` + text) and `"spent 100 on tea"` (expects `tool_calls` + saved row + final reply).

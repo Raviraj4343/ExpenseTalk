@@ -29,16 +29,22 @@ ADD_EXPENSE_TOOL = {
     },
 }
 
-if __name__ == "__main__":  # only runs with: python -m scripts.first_tool_call
+def handle_message(text):
     messages = [
         {"role": "system", "content": build_system_prompt()},  # has today's date, for "yesterday"
-        {"role": "user", "content": "spent 250 on pizza yesterday"},
+        {"role": "user", "content": text},
     ]
     choice = chat(messages, tools=[ADD_EXPENSE_TOOL])  # a list: the model can get many tools
+    print("User:         ", text)
+    print("Finish reason:", choice.finish_reason)  # "stop" = text reply, "tool_calls" = run a tool
 
-    print("Finish reason:", choice.finish_reason)  # "tool_calls" = it wants us to run something
+    if choice.finish_reason != "tool_calls":  # normal text answer: nothing to run
+        print("Reply:        ", choice.message.content)
+        return
+
     print("Content:      ", choice.message.content)  # usually None: a request, not an answer
-    for call in choice.message.tool_calls or []:  # None when the model just answers with text
+    messages.append(choice.message)  # the model must see its own request in the history
+    for call in choice.message.tool_calls or []:
         print("Function:     ", call.function.name)
         args = json.loads(call.function.arguments)  # JSON string -> dict, like JSON.parse() in JS
         print("Arguments:    ", args, type(args))
@@ -48,3 +54,18 @@ if __name__ == "__main__":  # only runs with: python -m scripts.first_tool_call
         new_id = add_expense(**args)  # ** spreads the dict into amount=..., category=..., date=...
         print("Saved with id:", new_id)  # add_expense validated the values before saving
         print("Newest 3:     ", list_expenses(limit=3))
+
+        messages.append({
+            "role": "tool",  # a 4th role: the result of a function
+            "tool_call_id": call.id,  # says which request this result answers
+            "content": json.dumps({"saved": True, "id": new_id}),  # content must be text
+        })
+
+    final = chat(messages, tools=[ADD_EXPENSE_TOOL])  # second call: now the model can see the result
+    print("Final reply:  ", final.message.content)
+
+
+if __name__ == "__main__":  # only runs with: python -m scripts.first_tool_call
+    handle_message("hello")
+    print("---")
+    handle_message("spent 100 on tea")

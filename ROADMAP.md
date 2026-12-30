@@ -184,12 +184,12 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: the arguments arrive as a JSON string and must be parsed and checked.
   Done when: the expense appears in the database.
 
-- [ ] **Step 30: Send the result back**
+- [x] **Step 30: Send the result back**
   Build: append the assistant message and a `tool` message with `tool_call_id`, then call the model again.
   Learn: the tool result is just another message in the conversation.
   Done when: the model replies something like "Added ₹250 for food".
 
-- [ ] **Step 31: Text reply vs tool call**
+- [x] **Step 31: Text reply vs tool call**
   Build: send "hello" with tools attached and check `finish_reason`.
   Learn: the model chooses between answering and calling a tool, and your code must handle both.
   Done when: "hello" gives text, and "spent 100 on tea" gives a tool call.
@@ -464,3 +464,5 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-29 | 27 | Added `scripts/first_tool_call.py`: `ADD_EXPENSE_TOOL` JSON Schema (category `enum` from `CATEGORIES`), printed as valid JSON |
 | 2026-12-29 | 28 | `chat()` takes optional `tools`; `scripts/first_tool_call.py` sends the pizza message and prints the `add_expense` tool call (nothing is run) |
 | 2026-12-29 | 29 | `scripts/first_tool_call.py` parses the arguments with `json.loads`, checks the tool name and runs `add_expense(**args)`; checked on the `test` branch |
+| 2026-12-29 | 30 | `scripts/first_tool_call.py` appends the assistant message and a `tool` message, then calls the model again; it confirms the saved expense |
+| 2026-12-31 | 31 | `scripts/first_tool_call.py` wraps the flow in `handle_message()`, branches on `finish_reason`, and tries `"hello"` (text) and `"spent 100 on tea"` (tool call) |
