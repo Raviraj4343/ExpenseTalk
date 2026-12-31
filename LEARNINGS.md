@@ -378,3 +378,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m scripts.first_tool_call`: send "hello" (text reply) and "spent 100 on tea" (tool call; saves a real row each time).
+
+## Step 32: All tool schemas
+
+- The list of schemas is a menu: the model can only ask for what is on it, and it sees the whole list on every call.
+- An `enum` limits a field to fixed values, so the model picks from your list instead of inventing words.
+- An `enum` stops invalid values, not wrong choices: "tea" can still be filed under "other".
+- Leave optional arguments out of `required`; the model skips them and the function's defaults apply.
+- Schema names and arguments must match the real function exactly, because we call it with `**args`.
+- With several tools, descriptions matter more: they are how the model tells the tools apart.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.agent.tools`: print the 4 tool names and their arguments (no LLM call, saves nothing).

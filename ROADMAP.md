@@ -196,7 +196,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 
 ## Phase 5: The agent loop
 
-- [ ] **Step 32: All tool schemas**
+- [x] **Step 32: All tool schemas**
   Build: `backend/agent/tools.py` with schemas for all 4 tools, using `CATEGORIES` as an enum.
   Learn: an `enum` in the schema limits what the model can send.
   Done when: `python -m backend.agent.tools` prints 4 tool names.
@@ -466,3 +466,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-29 | 29 | `scripts/first_tool_call.py` parses the arguments with `json.loads`, checks the tool name and runs `add_expense(**args)`; checked on the `test` branch |
 | 2026-12-29 | 30 | `scripts/first_tool_call.py` appends the assistant message and a `tool` message, then calls the model again; it confirms the saved expense |
 | 2026-12-31 | 31 | `scripts/first_tool_call.py`: `handle_message(text)` branches on `finish_reason`; "hello" gives text, "spent 100 on tea" gives a tool call; checked on the `test` branch |
+| 2026-12-31 | 32 | Added `backend/agent/tools.py`: `make_schema()` helper and `TOOL_SCHEMAS` for the 4 tools (category `enum` from `CATEGORIES`); the model picked the right tool for 4 test messages (nothing was run) |
