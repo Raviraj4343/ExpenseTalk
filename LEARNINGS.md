@@ -370,11 +370,11 @@
 
 ## Step 31: Text reply vs tool call
 
-- Attaching tools does not force a tool call: the model chooses between answering directly and asking for a tool.
-- Check `finish_reason` right after each call: `"tool_calls"` means run the requested tools; `"stop"` means you already have the final answer.
-- A normal text reply needs only one LLM call and returns immediately — no tool runs and no second call is sent.
-- Use an early return for the non-tool branch so the tool-handling code stays flat and easy to read.
-- Guarding on `finish_reason` (not assuming `tool_calls` is always present) keeps chat messages like `"hello"` from crashing.
+- Attaching tools doesn't force a tool call: the model chooses between answering and asking for a tool.
+- Your code must handle both, so check `finish_reason` after the call, before touching `tool_calls`.
+- `stop` means the text in `message.content` is the answer; `tool_calls` means there is work to do first.
+- A text reply costs one LLM call; a tool round costs at least two.
+- Return early for the simple case (text), so the tool code stays flat.
 
 **Commands (cmd, venv active, project root):**
-- `python -m scripts.first_tool_call`: sends `"hello"` (expects `stop` + text) and `"spent 100 on tea"` (expects `tool_calls` + saved row + final reply).
+- `python -m scripts.first_tool_call`: send "hello" (text reply) and "spent 100 on tea" (tool call; saves a real row each time).

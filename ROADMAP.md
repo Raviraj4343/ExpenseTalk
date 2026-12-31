@@ -465,4 +465,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-29 | 28 | `chat()` takes optional `tools`; `scripts/first_tool_call.py` sends the pizza message and prints the `add_expense` tool call (nothing is run) |
 | 2026-12-29 | 29 | `scripts/first_tool_call.py` parses the arguments with `json.loads`, checks the tool name and runs `add_expense(**args)`; checked on the `test` branch |
 | 2026-12-29 | 30 | `scripts/first_tool_call.py` appends the assistant message and a `tool` message, then calls the model again; it confirms the saved expense |
-| 2026-12-31 | 31 | `scripts/first_tool_call.py` wraps the flow in `handle_message()`, branches on `finish_reason`, and tries `"hello"` (text) and `"spent 100 on tea"` (tool call) |
+| 2026-12-31 | 31 | `scripts/first_tool_call.py`: `handle_message(text)` branches on `finish_reason`; "hello" gives text, "spent 100 on tea" gives a tool call; checked on the `test` branch |

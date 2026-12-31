@@ -29,6 +29,7 @@ ADD_EXPENSE_TOOL = {
     },
 }
 
+
 def handle_message(text):
     messages = [
         {"role": "system", "content": build_system_prompt()},  # has today's date, for "yesterday"
@@ -38,16 +39,15 @@ def handle_message(text):
     print("User:         ", text)
     print("Finish reason:", choice.finish_reason)  # "stop" = text reply, "tool_calls" = run a tool
 
-    if choice.finish_reason != "tool_calls":  # normal text answer: nothing to run
+    if choice.finish_reason != "tool_calls":  # the model just answered: nothing to run
         print("Reply:        ", choice.message.content)
-        return
+        return  # done after one LLM call
 
-    print("Content:      ", choice.message.content)  # usually None: a request, not an answer
     messages.append(choice.message)  # the model must see its own request in the history
-    for call in choice.message.tool_calls or []:
+    for call in choice.message.tool_calls:
         print("Function:     ", call.function.name)
         args = json.loads(call.function.arguments)  # JSON string -> dict, like JSON.parse() in JS
-        print("Arguments:    ", args, type(args))
+        print("Arguments:    ", args)
 
         if call.function.name != "add_expense":  # only run a function we know
             raise ValueError(f"Unknown tool: {call.function.name}")
