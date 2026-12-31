@@ -201,7 +201,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: an `enum` in the schema limits what the model can send.
   Done when: `python -m backend.agent.tools` prints 4 tool names.
 
-- [ ] **Step 33: Tool registry and dispatcher**
+- [x] **Step 33: Tool registry and dispatcher**
   Build: a `TOOLS` dict (name → function) and `run_tool(name, args)`.
   Learn: dispatch by name, like a route table in Express.
   Done when: `run_tool("get_total", {})` returns the real total.
@@ -467,3 +467,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-29 | 30 | `scripts/first_tool_call.py` appends the assistant message and a `tool` message, then calls the model again; it confirms the saved expense |
 | 2026-12-31 | 31 | `scripts/first_tool_call.py`: `handle_message(text)` branches on `finish_reason`; "hello" gives text, "spent 100 on tea" gives a tool call; checked on the `test` branch |
 | 2026-12-31 | 32 | Added `backend/agent/tools.py`: `make_schema()` helper and `TOOL_SCHEMAS` for the 4 tools (category `enum` from `CATEGORIES`); the model picked the right tool for 4 test messages (nothing was run) |
+| 2026-12-31 | 33 | Added the `TOOLS` registry (name → function) and `run_tool(name, args)` to `backend/agent/tools.py`; `run_tool("get_total", {})` returns the real total |

@@ -1,3 +1,4 @@
+from backend.services.expenses import add_expense, delete_expense, get_total, list_expenses
 from backend.services.validation import CATEGORIES
 
 # Pieces used by more than one tool. The model reads every description.
@@ -38,7 +39,23 @@ TOOL_SCHEMAS = [
     }, required=["expense_id"]),
 ]
 
+# Tool name -> the real function. No () here: we store the functions, we don't call them.
+TOOLS = {
+    "add_expense": add_expense,
+    "list_expenses": list_expenses,
+    "get_total": get_total,
+    "delete_expense": delete_expense,
+}
+
+
+def run_tool(name, args):
+    """Run the tool with this name. args is a dict, e.g. {"limit": 5}."""
+    function = TOOLS[name]  # only names in TOOLS can run; any other name raises KeyError
+    return function(**args)
+
+
 if __name__ == "__main__":  # only runs with: python -m backend.agent.tools
     for schema in TOOL_SCHEMAS:
         function = schema["function"]
         print(function["name"], "->", list(function["parameters"]["properties"]))
+    print("Total:", run_tool("get_total", {}))  # {} = no filters; only reads the database

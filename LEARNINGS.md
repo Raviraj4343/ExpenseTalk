@@ -390,3 +390,14 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.agent.tools`: print the 4 tool names and their arguments (no LLM call, saves nothing).
+
+## Step 33: Tool registry and dispatcher
+
+- A registry is a dict from tool name to function: it turns the model's text into a real function call.
+- In Python functions are values: `add_expense` is the function itself, `add_expense()` calls it.
+- The registry is also a safety list: a name that isn't in it can't run, whatever the model asks for.
+- Never find the function with `eval()` or `globals()[name]`; then the model could reach any code.
+- A new tool needs two entries: a schema (what the model sees) and a registry line (what we run).
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.agent.tools`: print the 4 tools, then the real total through `run_tool` (only reads the database).
