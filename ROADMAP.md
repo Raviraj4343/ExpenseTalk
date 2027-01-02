@@ -221,7 +221,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: who owns the conversation state (the caller, not the agent).
   Done when: "and on transport?" works as a follow-up question.
 
-- [ ] **Step 37: Logging**
+- [x] **Step 37: Logging**
   Build: `backend/core/logger.py`, used by the loop to log each round (tool, arguments, result).
   Learn: the `logging` module vs `print` (log levels, timestamps).
   Done when: you can follow every step the agent takes in the terminal.
@@ -471,3 +471,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2027-01-02 | 34 | Added `run_agent(message)` in `backend/agent/loop.py`: one round of think, act, observe with all 4 tools; "spent 80 on coffee" saved and confirmed on the `test` branch |
 | 2027-01-02 | 35 | `run_agent` now loops until a text reply, at most `MAX_ROUNDS = 5`; a question chained `list_expenses` then `get_total`; a fake model that never stops was cut off after 5 calls |
 | 2027-01-02 | 36 | `run_agent(message, history)` returns `(reply, messages)`; history is plain dicts without the system prompt; "and on transport?" worked as a follow-up, and not without the history |
+| 2027-01-02 | 37 | Added `setup_logging()` in `backend/core/logger.py`; `run_agent` logs each tool call, its result, the text reply, and a WARNING when the round limit is hit |

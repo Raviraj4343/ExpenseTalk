@@ -437,3 +437,16 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.agent.loop`: ask about food, then "and on transport?" as a follow-up (only reads the database).
+
+## Step 37: Logging
+
+- `print` is for the user's output; logging is for the developer, with a time, a level and the file it came from.
+- Levels (DEBUG, INFO, WARNING, ERROR) let you show more or less detail without touching the code that logs.
+- Set up logging once, where the program starts; every other file just does `logging.getLogger(__name__)`.
+- Log a tool call before running it, so a crash still shows which call caused it.
+- An agent's path changes from run to run, so the log is the main way to see why it gave an answer.
+- Logs can hold private data (amounts, notes), so decide what to log, and never log API keys.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.core.logger`: show which log levels are printed (no LLM call, no database).
+- `python -m backend.agent.loop`: ask two questions and follow each round in the log (only reads the database).
