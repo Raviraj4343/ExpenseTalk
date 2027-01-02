@@ -413,3 +413,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.agent.loop`: send "spent 80 on coffee" through the agent and print its reply (saves a real row each time).
+
+## Step 35: The loop
+
+- An agent is a loop around an LLM call: call the model, run its tools, repeat until it answers with text.
+- The stop condition (a text reply) is the normal way out; the model decides when it is done.
+- The safety limit is the emergency way out; your code decides, so a confused model can't loop forever.
+- Each round is another API call with a longer message list, so more rounds cost more time and tokens.
+- Chaining needs a loop: the second tool's arguments come from the first tool's result.
+- When the limit is hit, return a clear message, never `None` or a crash.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.agent.loop`: ask a question that needs 2 tools in a row (only reads the database).

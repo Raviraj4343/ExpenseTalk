@@ -211,7 +211,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: one round of think → act → observe.
   Done when: "spent 80 on coffee" is saved and confirmed.
 
-- [ ] **Step 35: The loop**
+- [x] **Step 35: The loop**
   Build: repeat until the model answers with text, at most 5 rounds.
   Learn: why a loop needs a stop condition and a safety limit.
   Done when: a question that needs 2 tools works.
@@ -469,3 +469,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-31 | 32 | Added `backend/agent/tools.py`: `make_schema()` helper and `TOOL_SCHEMAS` for the 4 tools (category `enum` from `CATEGORIES`); the model picked the right tool for 4 test messages (nothing was run) |
 | 2026-12-31 | 33 | Added the `TOOLS` registry (name → function) and `run_tool(name, args)` to `backend/agent/tools.py`; `run_tool("get_total", {})` returns the real total |
 | 2027-01-02 | 34 | Added `run_agent(message)` in `backend/agent/loop.py`: one round of think, act, observe with all 4 tools; "spent 80 on coffee" saved and confirmed on the `test` branch |
+| 2027-01-02 | 35 | `run_agent` now loops until a text reply, at most `MAX_ROUNDS = 5`; a question chained `list_expenses` then `get_total`; a fake model that never stops was cut off after 5 calls |
