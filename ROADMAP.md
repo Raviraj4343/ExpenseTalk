@@ -206,7 +206,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: dispatch by name, like a route table in Express.
   Done when: `run_tool("get_total", {})` returns the real total.
 
-- [ ] **Step 34: One round**
+- [x] **Step 34: One round**
   Build: `run_agent(message)` in `backend/agent/loop.py`: call the model, run the tool calls, call the model again.
   Learn: one round of think → act → observe.
   Done when: "spent 80 on coffee" is saved and confirmed.
@@ -468,3 +468,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-31 | 31 | `scripts/first_tool_call.py`: `handle_message(text)` branches on `finish_reason`; "hello" gives text, "spent 100 on tea" gives a tool call; checked on the `test` branch |
 | 2026-12-31 | 32 | Added `backend/agent/tools.py`: `make_schema()` helper and `TOOL_SCHEMAS` for the 4 tools (category `enum` from `CATEGORIES`); the model picked the right tool for 4 test messages (nothing was run) |
 | 2026-12-31 | 33 | Added the `TOOLS` registry (name → function) and `run_tool(name, args)` to `backend/agent/tools.py`; `run_tool("get_total", {})` returns the real total |
+| 2027-01-02 | 34 | Added `run_agent(message)` in `backend/agent/loop.py`: one round of think, act, observe with all 4 tools; "spent 80 on coffee" saved and confirmed on the `test` branch |

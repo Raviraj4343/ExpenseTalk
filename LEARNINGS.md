@@ -401,3 +401,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.agent.tools`: print the 4 tools, then the real total through `run_tool` (only reads the database).
+
+## Step 34: One round
+
+- One agent round is think (the model picks a tool), act (our code runs it), observe (the model reads the result).
+- The model never runs anything: your code sits in the middle and decides what really happens.
+- Generic agent code knows no tool by name; the schemas and the registry do, so new tools need no change here.
+- The model has no memory between calls: every call sends the whole message list again.
+- One reply can contain several tool calls, so loop over them and append one result for each.
+- One fixed round isn't enough when one tool needs the output of another; that is why agents loop.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.agent.loop`: send "spent 80 on coffee" through the agent and print its reply (saves a real row each time).
