@@ -425,3 +425,15 @@
 
 **Commands (cmd, venv active, project root):**
 - `python -m backend.agent.loop`: ask a question that needs 2 tools in a row (only reads the database).
+
+## Step 36: History in and out
+
+- The caller owns the conversation: the agent takes the history in, returns the longer one, and keeps nothing.
+- A stateless agent is easy to test and can serve many users, because no conversation is shared inside it.
+- Follow-ups like "and on transport?" only make sense when the earlier messages are sent again.
+- Keep the system prompt out of the history and build it fresh each time, so today's date is never old.
+- Keep the history as plain dicts, not SDK objects, so it can travel as JSON.
+- Don't change the caller's list; build a new one and return it.
+
+**Commands (cmd, venv active, project root):**
+- `python -m backend.agent.loop`: ask about food, then "and on transport?" as a follow-up (only reads the database).

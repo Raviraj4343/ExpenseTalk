@@ -216,7 +216,7 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
   Learn: why a loop needs a stop condition and a safety limit.
   Done when: a question that needs 2 tools works.
 
-- [ ] **Step 36: History in and out**
+- [x] **Step 36: History in and out**
   Build: `run_agent(message, history)` returns the reply and the updated history.
   Learn: who owns the conversation state (the caller, not the agent).
   Done when: "and on transport?" works as a follow-up question.
@@ -470,3 +470,4 @@ All commands run from the project root in Windows `cmd`, with the venv active, u
 | 2026-12-31 | 33 | Added the `TOOLS` registry (name → function) and `run_tool(name, args)` to `backend/agent/tools.py`; `run_tool("get_total", {})` returns the real total |
 | 2027-01-02 | 34 | Added `run_agent(message)` in `backend/agent/loop.py`: one round of think, act, observe with all 4 tools; "spent 80 on coffee" saved and confirmed on the `test` branch |
 | 2027-01-02 | 35 | `run_agent` now loops until a text reply, at most `MAX_ROUNDS = 5`; a question chained `list_expenses` then `get_total`; a fake model that never stops was cut off after 5 calls |
+| 2027-01-02 | 36 | `run_agent(message, history)` returns `(reply, messages)`; history is plain dicts without the system prompt; "and on transport?" worked as a follow-up, and not without the history |
